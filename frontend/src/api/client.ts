@@ -13,7 +13,11 @@ import type {
   SystemSettings,
 } from '../types';
 
-const API_BASE = '/api';
+// In local development Vite proxies /api to FastAPI. In production set
+// VITE_API_BASE_URL to the deployed FastAPI origin, for example
+// https://lexguard-api.onrender.com.
+const apiOrigin = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const API_BASE = `${apiOrigin}/api`;
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
